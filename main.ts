@@ -8,7 +8,14 @@ const ROAST =
 
 // The entry gate allows one sentence of 1–180 chars with no trailing
 // newline; fail loudly instead of writing an entry that would be rejected.
-if (ROAST.length > 180 || ROAST.includes("\n") || ROAST.trim() !== ROAST) {
+const MAX_CHARS = 180;
+if (
+  ROAST.length === 0 ||
+  ROAST.length > MAX_CHARS ||
+  ROAST.includes("\n") ||
+  ROAST.trim() !== ROAST ||
+  !ROAST.endsWith(".")
+) {
   throw new Error("ROAST violates the one-line entry gate");
 }
 
